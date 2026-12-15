@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Negotiation Grandmaster — 12-Level Mastery Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-rank" id="rankBadge">RANK I – NOVICE • LEVEL 1 / 12</span>
+      <h1>Negotiation Grandmaster</h1>
+      <p class="subtitle">Think Strategically. Negotiate Wisely. Lead Globally.</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="stat-label">Peringkat &amp; Gelar</span>
+        <strong id="currentTitle">Negotiation Beginner</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Experience Points (XP)</span>
+        <strong id="xpDisplay">0 XP</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Misi &amp; Boss Selesai</span>
+        <strong id="missionsCount">0 Misi</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="roadmap">1. Peta 12 Level &amp; Rank</button>
+    <button class="tab-btn" data-tab="arena">2. Negotiation Arena &amp; Boss</button>
+    <button class="tab-btn" data-tab="curriculum">3. Kurikulum &amp; Skill Tree</button>
+    <button class="tab-btn" data-tab="exam">4. Ujian Kenaikan Level</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: PETA 12 LEVEL & 5 RANK -->
+    <section id="tab-roadmap" class="tab-panel active">
+      <div class="panel-header">
+        <h2>Peta Perjalanan 12 Level &amp; 5 Rank Utama</h2>
+        <p>Simulasi perjalanan dari pemula hingga negosiator kelas dunia (estimasi intensif 24 bulan, 45–60 menit/hari).</p>
+      </div>
+
+      <div id="ranksOverview" class="ranks-grid"></div>
+      <div id="levelsGrid" class="levels-grid"></div>
+    </section>
+
+    <!-- TAB 2: NEGOTIATION ARENA -->
+    <section id="tab-arena" class="tab-panel">
+      <div class="panel-header">
+        <h2>Negotiation Arena &amp; Scenario Library</h2>
+        <p>Hadapi skenario negosiasi dengan kepentingan tersembunyi, tekanan, dan dinamika hubungan.</p>
+      </div>
+
+      <div class="controls-row">
+        <label>
+          Pilih Misi / Skenario:
+          <select id="missionSelect"></select>
+        </label>
+        <button id="btnStartMission" class="btn-primary">Mulai Simulasi Misi</button>
+      </div>
+
+      <div id="arenaStage" class="card hidden">
+        <div class="arena-top">
+          <div>
+            <span class="phase-badge" id="missionCodeBadge">MISSION 01 • Beginner</span>
+            <h3 id="missionTitleHeading" style="margin-top:0.35rem;">Negosiasi Harga</h3>
+          </div>
+          <div class="reward-pill" id="missionRewardBadge">Reward: 100 XP</div>
+        </div>
+
+        <p id="missionBriefText" class="brief-text"></p>
+
+        <div class="objectives-box">
+          <strong>Misi Anda:</strong>
+          <ul id="missionObjectivesList"></ul>
+        </div>
+
+        <div class="meters-grid">
+          <div class="meter-card">
+            <span>Trust / Hubungan</span>
+            <strong id="meterTrust">60%</strong>
+          </div>
+          <div class="meter-card">
+            <span>Posisi Kesepakatan (Deal Score)</span>
+            <strong id="meterDeal">50%</strong>
+          </div>
+          <div class="meter-card">
+            <span>Kepentingan Tersembunyi Terungkap</span>
+            <strong id="meterHidden">Belum</strong>
+          </div>
+          <div class="meter-card">
+            <span>Etika Negosiasi</span>
+            <strong id="meterEthics">Bersih</strong>
+          </div>
+        </div>
+
+        <div id="dialogueLog" class="dialogue-log"></div>
+        <div id="choiceButtons" class="choices-stack"></div>
+        <div id="missionOutcomeBox" class="result-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KURIKULUM, 5 KEMAMPUAN INTI & SKILL TREE -->
+    <section id="tab-curriculum" class="tab-panel">
+      <div class="panel-header">
+        <h2>Kurikulum 12 Level, 5 Kemampuan Inti &amp; Achievement</h2>
+        <p>Kuasai materi, teknik negosiasi, dan lima kemampuan inti: Communication, Psychology, Strategy, Leadership, dan Diplomacy.</p>
+      </div>
+
+      <div class="pillars-grid" id="coreSkillsGrid"></div>
+
+      <div class="card mt-1">
+        <h3>Achievement &amp; Pencapaian Khusus</h3>
+        <div id="achievementsGrid" class="achievements-grid"></div>
+      </div>
+
+      <div class="card mt-1">
+        <h3>Tabel Kurikulum Pembelajaran (Level 1–12)</h3>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Lvl</th>
+                <th>Gelar</th>
+                <th>Materi Dipelajari</th>
+                <th>Teknik Dikuasai</th>
+              </tr>
+            </thead>
+            <tbody id="curriculumTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: UJIAN KENAIKAN LEVEL -->
+    <section id="tab-exam" class="tab-panel">
+      <div class="panel-header">
+        <h2>Sistem Evaluasi &amp; Ujian Kenaikan Level</h2>
+        <p>Syarat naik level: <strong>Nilai keseluruhan &ge; 85</strong>, <strong>tidak ada komponen &lt; 75</strong>, <strong>simulasi akhir tuntas</strong>, dan <strong>tidak ada pelanggaran etika serius</strong>.</p>
+      </div>
+
+      <div class="split-2">
+        <div class="card">
+          <h3 id="examLevelTitle">Evaluasi Level 1: Negotiation Beginner</h3>
+          <p class="muted-text" id="examChallengeHint"></p>
+
+          <div class="info-box mt-1">
+            <strong>Kuis Cepat Knowledge Test (Materi Level Aktif):</strong>
+            <p id="knowledgeQuestionText" style="margin-top:0.35rem;"></p>
+            <div id="knowledgeOptionsBox" class="choices-stack mt-1"></div>
+            <button type="button" id="btnCheckKnowledge" class="btn-secondary mt-1">Periksa Knowledge Test</button>
+            <p id="knowledgeFeedback" class="status-text"></p>
+          </div>
+
+          <form id="levelExamForm" class="exam-form">
+            <label>
+              Knowledge Test — Pengetahuan teori (Bobot 20% | Min: 75)
+              <input type="number" id="examKnowledge" min="0" max="100" value="85" required />
+            </label>
+
+            <label>
+              Strategy Test — Perencanaan strategi, BATNA &amp; ZOPA (Bobot 25% | Min: 75)
+              <input type="number" id="examStrategy" min="0" max="100" value="85" required />
+            </label>
+
+            <label>
+              Roleplay Simulation — Persiapan, proses, keadilan &amp; hubungan (Bobot 35% | Min: 75)
+              <input type="number" id="examRoleplay" min="0" max="100" value="85" required />
+            </label>
+
+            <label>
+              Reflection &amp; Ethics — Evaluasi dan etika (Bobot 20% | Min: 75)
+              <input type="number" id="examEthics" min="0" max="100" value="90" required />
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="simCompletedCheck" />
+              <span>Saya telah menyelesaikan simulasi akhir / Boss Battle pada level ini</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="noSeriousEthicsViolationCheck" checked />
+              <span>Tidak melakukan pelanggaran etika serius (kebohongan fatal / manipulasi merusak)</span>
+            </label>
+
+            <label>
+              Catatan Refleksi Strategi, Keadilan &amp; Keberlanjutan Hasil:
+              <textarea id="examReflectionNotes" rows="3" placeholder="Tuliskan evaluasi persiapan, kepentingan para pihak, dan keberlanjutan kesepakatan..." required></textarea>
+            </label>
+
+            <button type="submit" class="btn-primary full-width">Evaluasi Kelulusan Level</button>
+          </form>
+
+          <div id="examResultBox" class="result-box hidden"></div>
+        </div>
+
+        <div class="card">
+          <h3>Bobot Penilaian &amp; Riwayat Ujian</h3>
+          <table class="clean-table">
+            <thead>
+              <tr><th>Ujian</th><th>Bobot</th><th>Yang Diukur</th><th>Min</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Knowledge Test</td><td>20%</td><td>Pengetahuan teori</td><td>75</td></tr>
+              <tr><td>Strategy Test</td><td>25%</td><td>Perencanaan strategi</td><td>75</td></tr>
+              <tr><td>Roleplay Simulation</td><td>35%</td><td>Praktik negosiasi</td><td>75</td></tr>
+              <tr><td>Reflection &amp; Ethics</td><td>20%</td><td>Evaluasi dan etika</td><td>75</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-1">Riwayat Ujian</h4>
+          <ul id="examHistoryList" class="history-list"></ul>
+
+          <div class="backup-bar">
+            <button id="btnExportSave" class="btn-secondary">Export Progres (.json)</button>
+            <button id="btnResetGame" class="btn-danger">Reset Progres</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><em>"Mencapai Level 12 berarti lulus kurikulum simulasi; penguasaan sejati tumbuh melalui pengalaman nyata, keadilan, dan keberlanjutan hubungan."</em></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
